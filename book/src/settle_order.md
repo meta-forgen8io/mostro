@@ -24,13 +24,15 @@ Mostro will send this message to the both parties buyer/seller and to the admin:
     "version": "1",
     "id": "ede61c96-4c13-4519-bf3a-dcf7f1e9d842",
     "pubkey": null,
-    "action": "AdminSettle,",
+    "action": "AdminSettle",
     "content": null
   }
 }
 ```
 
-## Mostro send a nip 33 event to show the order is settled by the admin
+## Mostro updates nip 33 events
+
+Mostro will publish two nip33 messages, one for the order to update the status to `SettledByAdmin`, this means that the hold invoice paid by the seller was settled:
 
 ```json
 [
@@ -59,35 +61,6 @@ Mostro will send this message to the both parties buyer/seller and to the admin:
 ]
 ```
 
-Mostro updates the nip 33 order event with `d` tag `ede61c96-4c13-4519-bf3a-dcf7f1e9d842` to change the status to `SettledByAdmin`:
-
-```json
-[
-  "EVENT",
-  "RAND",
-  {
-    "id": "316cf27758b0ae358dbc1fdcf27da38d80910543c8f74efeb77e7230910770ca",
-    "pubkey": "dbe0b1be7aafd3cfba92d7463edbd4e33b2969f61bd554d37ac56f032e13355a",
-    "created_at": 1703274022,
-    "kind": 38383,
-    "tags": [
-      ["d", "ede61c96-4c13-4519-bf3a-dcf7f1e9d842"],
-      ["k", "Sell"],
-      ["f", "VES"],
-      ["s", "SettledByAdmin"],
-      ["amt", "7851"],
-      ["fa", "100"],
-      ["pm", "face to face"],
-      ["premium", "1"],
-      ["y", "mostrop2p"],
-      ["z", "order"]
-    ],
-    "content": "",
-    "sig": "27803a0f0f9961bff3ebdcd94c489dc27910002c51cbf297a0d95d8ced4f5d40d7b021ae342e90aa31acfdaee4536097368271b89239d9aed5de4dc986f6ed0b"
-  }
-]
-```
-
 And updates nip33 dispute event with status `Settled`:
 
 ```json
@@ -111,9 +84,9 @@ And updates nip33 dispute event with status `Settled`:
 ]
 ```
 
-## Mostro tries to pay buyer's invoice
+## Payment of the buyer's invoice
 
-If the buyer's invoice is paid successfully Mostro will update the nip33 order event status `Success`:
+At this point Mostro is trying to pay the buyer's invoice, right after complete the payment Mostro will update the status of the order nip33 event to `Success`:
 
 ```json
 [
@@ -125,7 +98,7 @@ If the buyer's invoice is paid successfully Mostro will update the nip33 order e
     "created_at": 1703274032,
     "kind": 38383,
     "tags": [
-      ["d", "b374ca1a-d596-419b-8d95-b8866044d892"],
+      ["d", "ede61c96-4c13-4519-bf3a-dcf7f1e9d842"],
       ["k", "Sell"],
       ["f", "VES"],
       ["s", "Success"],
