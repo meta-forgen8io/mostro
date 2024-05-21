@@ -14,6 +14,8 @@ To create a new sell order the user should send a Nostr event kind 4 (an encrypt
         "status": "pending",
         "amount": 0,
         "fiat_code": "VES",
+        "min_amount": null,
+        "max_amount": null,
         "fiat_amount": 100,
         "payment_method": "face to face",
         "premium": 1,
